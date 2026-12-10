@@ -97,9 +97,11 @@ CONTAINS
 
     ! ..Check for symmetric overlap
     symmetric=.FALSE.
-    pc1 => c1(1,1)
-    pc2 => c2(1,1)
-    symmetric = ASSOCIATED(pc1, TARGET=pc2)
+    IF (SIZE(c1) > 0 .AND. SIZE(c2) > 0) THEN
+       pc1 => c1(1,1)
+       pc2 => c2(1,1)
+       symmetric = ASSOCIATED(pc1, TARGET=pc2)
+    END IF
     ! >>>>>>> cp_grp trick
     CALL tiset(procedureN//'_grps_a',isub2)
     CALL cp_grp_get_sizes(ngw_l=NGW_local,geq0_l=GEQ0_local,&

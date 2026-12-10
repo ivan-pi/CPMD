@@ -1890,7 +1890,7 @@ CONTAINS
      real(real_8) :: tau0(:,:,:), velp(:,:,:), taui(:,:,:), fion(:,:,:)
      complex(real_8), allocatable :: c0_high(:,:,:), cold_high(:,:,:,:)
      complex(real_8) :: c0(:,:,:), c2(nkpt%ngwk,nstate), cr(*)
-     complex(real_8) :: csc0(nkpt%ngwk,nstate), cscr(*)
+     complex(real_8) :: csc0(*), cscr(*)
      complex(real_8) :: psi(:,:)
 
      character(*), parameter :: proceduren = 'get_mts_forces'
