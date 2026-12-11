@@ -47,6 +47,7 @@ CONTAINS
     CHARACTER(*), PARAMETER                  :: procedureN = 'tiset'
 
     INTEGER                                  :: i
+    LOGICAL                                  :: found
     REAL(real_8)                             :: ct, wt
 
     !$omp master
@@ -65,12 +66,15 @@ CONTAINS
     tname%trace_names(tname%trace_depth) = ADJUSTL(sname)
     ! <<<<
 
+    found = .FALSE.
     DO i=1,ntimer
        IF (sname.EQ.tname%tnam(i)) THEN
           nstim=i
-          GOTO 100
+          found = .TRUE.
+          EXIT
        ENDIF
     ENDDO
+    IF (.NOT.found) THEN
     ntimer=ntimer+1
     IF (ntimer.GT.ntimx) THEN
        IF (paral%io_parent)&
@@ -83,7 +87,7 @@ CONTAINS
     ENDIF
     nstim=ntimer
     tname%tnam(nstim)=sname
-100 CONTINUE
+    ENDIF
 
     ct = m_cputime()
     wt = m_walltime()
@@ -142,24 +146,28 @@ CONTAINS
 
     CHARACTER(len=lentim)                    :: SNAME_tmp
     INTEGER                                  :: i
+    LOGICAL                                  :: found
     REAL(real_8)                             :: ct, dct, dwt, wt
 
     !$omp master
 
     SNAME_tmp=sname
     IF (nstim.EQ.0) THEN
+       found = .FALSE.
        DO i=1,ntimer
           IF (SNAME_tmp.EQ.tname%tnam(i)) THEN
              nstim=i
-             GOTO 100
+             found = .TRUE.
+             EXIT
           ENDIF
        ENDDO
+       IF (.NOT.found) THEN
        WRITE(6,*) ' NO SUCH TIME HANDLE ',SNAME_tmp
        CALL m_flush(6)
        STOP
        !       call stopgm('TIHALT',' HANDLE   ',& 
        !            __LINE__,__FILE__)
-100    CONTINUE
+       ENDIF
     ELSE
        IF (SNAME_tmp.NE.tname%tnam(nstim)) THEN
           WRITE(6,*) ' INCONSISTENT HANDLE IN TIHALT ',SNAME_tmp,&
