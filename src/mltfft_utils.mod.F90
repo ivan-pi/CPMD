@@ -126,15 +126,15 @@ CONTAINS
          __LINE__,__FILE__)
     mm=MAX(m/ncpus,1)
 #if defined(__SR11000) || defined(__BG)
-    !$omp parallel do private(nfft,icpu,ml,mh,itr,inzee,i,j,il,ir) &
-    !$omp  shared(trig,now,after,before,tscal,scale, &
-    !$omp         ldax,lday,ldbx,ldby,isig,n,a,b,lot,mm,m,ncpus, &
-    !$omp         transa,transb,ic)
+    !!$omp parallel do private(nfft,icpu,ml,mh,itr,inzee,i,j,il,ir) &
+    !!$omp  shared(trig,now,after,before,tscal,scale, &
+    !!$omp         ldax,lday,ldbx,ldby,isig,n,a,b,lot,mm,m,ncpus, &
+    !!$omp         transa,transb,ic)
 #else
-    !$omp parallel do private(nfft,icpu,ml,mh,itr,inzee,i) &
-    !$omp  shared(trig,now,after,before,tscal,scale, &
-    !$omp         ldax,lday,ldbx,ldby,isig,n,a,b,lot,mm,m,ncpus, &
-    !$omp         transa,transb,ic)
+    !!$omp parallel do private(nfft,icpu,ml,mh,itr,inzee,i) &
+    !!$omp  shared(trig,now,after,before,tscal,scale, &
+    !!$omp         ldax,lday,ldbx,ldby,isig,n,a,b,lot,mm,m,ncpus, &
+    !!$omp         transa,transb,ic)
 #endif
     DO icpu=1,ncpus
        ml=(icpu-1)*mm+1
@@ -226,26 +226,26 @@ CONTAINS
     ENDDO
     ! ==--------------------------------------------------------------==
     IF (transb.EQ.'N'.OR.transb.EQ.'n') THEN
-       !$omp parallel do private (I,J)
+       !!$omp parallel do private (I,J)
        DO j=m+1,ldby
           DO i=1,ldbx
              b(i,j)=CMPLX(0.0_real_8,0.0_real_8,kind=real_8)
           ENDDO
        ENDDO
-       !$omp parallel do private (I,J)
+       !!$omp parallel do private (I,J)
        DO j=1,m
           DO i=n+1,ldbx
              b(i,j)=CMPLX(0.0_real_8,0.0_real_8,kind=real_8)
           ENDDO
        ENDDO
     ELSE
-       !$omp parallel do private (I,J)
+       !!$omp parallel do private (I,J)
        DO j=n+1,ldby
           DO i=1,ldbx
              b(i,j)=CMPLX(0.0_real_8,0.0_real_8,kind=real_8)
           ENDDO
        ENDDO
-       !$omp parallel do private (I,J)
+       !!$omp parallel do private (I,J)
        DO j=1,n
           DO i=m+1,ldbx
              b(i,j)=CMPLX(0.0_real_8,0.0_real_8,kind=real_8)
@@ -546,14 +546,14 @@ CONTAINS
     END IF
     IF (tscal) THEN
        IF (transb.EQ.'N'.OR.transb.EQ.'n') THEN
-          !$omp parallel do private(I,J)
+          !!$omp parallel do private(I,J)
           DO i = 1,m
              DO j = 1,n
                 b(j,i)=scale*b(j,i)
              ENDDO
           ENDDO
        ELSE
-          !$omp parallel do private(I,J)
+          !!$omp parallel do private(I,J)
           DO i = 1,n
              DO j = 1,m
                 b(j,i)=scale*b(j,i)
@@ -563,26 +563,26 @@ CONTAINS
     ENDIF
 #endif
     IF (transb.EQ.'N'.OR.transb.EQ.'n') THEN
-       !$omp parallel do private (I,J)
+       !!$omp parallel do private (I,J)
        DO j=m+1,ldby
           DO i=1,ldbx
              b(i,j)=CMPLX(0.0_real_8,0.0_real_8,kind=real_8)
           ENDDO
        ENDDO
-       !$omp parallel do private (I,J)
+       !!$omp parallel do private (I,J)
        DO j=1,m
           DO i=n+1,ldbx
              b(i,j)=CMPLX(0.0_real_8,0.0_real_8,kind=real_8)
           ENDDO
        ENDDO
     ELSE
-       !$omp parallel do private (I,J)
+       !!$omp parallel do private (I,J)
        DO j=n+1,ldby
           DO i=1,ldbx
              b(i,j)=CMPLX(0.0_real_8,0.0_real_8,kind=real_8)
           ENDDO
        ENDDO
-       !$omp parallel do private (I,J)
+       !!$omp parallel do private (I,J)
        DO j=1,n
           DO i=m+1,ldbx
              b(i,j)=CMPLX(0.0_real_8,0.0_real_8,kind=real_8)
