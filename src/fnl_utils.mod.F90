@@ -35,7 +35,7 @@ CONTAINS
     INTEGER                                  :: i,offset,isa0,is,iv,ia,isa,k,im
 
     IF(PRESENT(unpacked_k))THEN
-       !$omp parallel do private(i,offset,k,isa0,is,iv,ia,isa,im) proc_bind(close)
+       !$omp parallel do private(i,offset,k,isa0,is,iv,ia,isa,im)
        DO i=1,SIZE(packed,2)
           offset=0
           isa0=0
@@ -55,7 +55,7 @@ CONTAINS
           END DO
        END DO
     ELSEIF(PRESENT(unpacked))THEN
-       !$omp parallel do private(i,offset,k,isa0,is,iv,ia,isa) proc_bind(close)
+       !$omp parallel do private(i,offset,k,isa0,is,iv,ia,isa)
        DO i=1,SIZE(packed,2)
           offset=0
           isa0=0
@@ -87,7 +87,7 @@ CONTAINS
     INTEGER                                  :: i,offset,isa0,is,iv,ia,isa,k,im
 
     IF(PRESENT(unpacked_k))THEN
-       !$omp parallel do private(i,offset,isa0,is,iv,ia,isa,im) proc_bind(close)
+       !$omp parallel do private(i,offset,isa0,is,iv,ia,isa,im)
        DO i=1,SIZE(packed,2)
           isa0=0
           offset=0
@@ -105,7 +105,7 @@ CONTAINS
           END DO
        END DO
     ELSEIF(PRESENT(unpacked))THEN
-       !$omp parallel do private(i,offset,isa0,is,iv,ia,isa) proc_bind(close)
+       !$omp parallel do private(i,offset,isa0,is,iv,ia,isa)
        DO i=1,SIZE(packed,2)
           isa0=0
           offset=0
@@ -136,7 +136,7 @@ CONTAINS
     INTEGER                                  :: i,offset,isa0,is,iv,ia,isa,k,im
 
     IF(PRESENT(unpacked_k))THEN
-       !$omp parallel do private(i,offset,k,isa0,is,iv,ia,isa,im) proc_bind(close)
+       !$omp parallel do private(i,offset,k,isa0,is,iv,ia,isa,im)
        DO i=1,SIZE(packed,2)
           offset=0
           isa0=0
@@ -156,7 +156,7 @@ CONTAINS
           END DO
        END DO
     ELSEIF(PRESENT(unpacked))THEN
-       !$omp parallel do private(i,offset,k,isa0,is,iv,ia,isa) proc_bind(close)
+       !$omp parallel do private(i,offset,k,isa0,is,iv,ia,isa)
        DO i=1,SIZE(packed,2)
           offset=0
           isa0=0
@@ -188,7 +188,7 @@ CONTAINS
     INTEGER                                  :: i,offset,isa0,is,iv,ia,isa,k,im
 
     IF(PRESENT(unpacked_k))THEN
-       !$omp parallel do private(i,offset,isa0,is,iv,ia,isa,im) proc_bind(close)
+       !$omp parallel do private(i,offset,isa0,is,iv,ia,isa,im)
        DO i=1,SIZE(packed,2)
           isa0=0
           offset=0
@@ -206,7 +206,7 @@ CONTAINS
           END DO
        END DO
     ELSEIF(PRESENT(unpacked))THEN
-       !$omp parallel do private(i,offset,isa0,is,iv,ia,isa) proc_bind(close)
+       !$omp parallel do private(i,offset,isa0,is,iv,ia,isa)
        DO i=1,SIZE(packed,2)
           isa0=0
           offset=0

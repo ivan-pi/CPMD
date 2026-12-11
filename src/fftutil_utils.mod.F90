@@ -567,7 +567,7 @@ CONTAINS
 
     n=krmax-krmin+1
     n1=krmin-1
-    !$omp parallel private (i,is,k,j) proc_bind(close)
+    !$omp parallel private (i,is,k,j)
     DO is=1,nperbatch
        !$omp do
        DO i=1,kr2s
@@ -627,7 +627,7 @@ CONTAINS
        offset=0
     END IF
 
-    !$omp parallel private(is,ip,mxrp,i,ii,jj,k) proc_bind(close)
+    !$omp parallel private(is,ip,mxrp,i,ii,jj,k)
     DO is=1,nstate
        !$omp do
        DO ip=0,mproc-1
@@ -685,7 +685,7 @@ CONTAINS
        nstate=1
     END IF
 
-    !$omp parallel do private(ip,i,is,nrs,ipp,k) proc_bind(close)
+    !$omp parallel do private(ip,i,is,nrs,ipp,k)
     DO ip=0,mproc-1
        DO i=1,sp5(ip)
           DO is=1,nstate
@@ -738,7 +738,7 @@ CONTAINS
        nstate=1
     END IF
 
-    !$omp parallel do private(ip,i,is,nrs,ipp,k) proc_bind(close)
+    !$omp parallel do private(ip,i,is,nrs,ipp,k)
     DO ip=0,mproc-1
        DO i=1,sp5(ip)
           DO is=1,nstate
@@ -825,7 +825,7 @@ CONTAINS
     INTEGER, INTENT(IN)                    :: offset,nstate
     INTEGER                                  :: i, ii, ip, isub1, jj, k, mxrp,is,kk
 
-    !$omp parallel private(is,ip,mxrp,i,ii,jj,k,kk) proc_bind(close)
+    !$omp parallel private(is,ip,mxrp,i,ii,jj,k,kk)
     !    call zero(yf_r,nstate*offset*2)
     !$omp do
     do is=1,nstate*offset*2
@@ -867,7 +867,7 @@ CONTAINS
     kr_loc=kr*2
     krmin_loc=krmin*2-1
 
-    !$omp parallel private (i,is,k,j) proc_bind(close)
+    !$omp parallel private (i,is,k,j)
     DO is=1,nperbatch
        !$omp do
        DO i=1,kr2s
