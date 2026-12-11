@@ -338,7 +338,7 @@ CONTAINS
     END IF
     methread=0
     !$omp parallel if(nthreads.eq.2) num_threads(nthreads) &
-    !$omp private (methread,ngw_local,ibeg_c0) proc_bind(close)
+    !$omp private (methread,ngw_local,ibeg_c0)
     !$ methread = omp_get_thread_num()
     !$ IF(methread.EQ.1)THEN
     !$    CALL omp_set_max_active_levels(2)
@@ -469,7 +469,7 @@ CONTAINS
     END IF
     methread=0
     !$omp parallel if(nthreads.eq.2) num_threads(nthreads) &
-    !$omp private (methread,ngw_local,ibeg_c0) proc_bind(close)
+    !$omp private (methread,ngw_local,ibeg_c0)
     !$ methread=omp_get_thread_num()
     !$ IF(methread.EQ.1)THEN
     !$    CALL omp_set_max_active_levels(2)

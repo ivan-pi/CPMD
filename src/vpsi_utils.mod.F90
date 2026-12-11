@@ -1213,8 +1213,7 @@ CONTAINS
     !$ locks_inv = .TRUE.
     !$ locks_fw = .TRUE.
     !$OMP parallel IF(nthreads.eq.2) num_threads(nthreads) &
-    !$omp private(methread,ibatch,bsize,count,ist,is1,is2,ir,offset_state,swap) &
-    !$omp proc_bind(close)
+    !$omp private(methread,ibatch,bsize,count,ist,is1,is2,ir,offset_state,swap)
     !$ methread = omp_get_thread_num()
     !$ IF(methread.EQ.1)THEN
     !$    CALL omp_set_max_active_levels(2)

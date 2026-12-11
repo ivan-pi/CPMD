@@ -202,7 +202,7 @@ CONTAINS
     !$ locks(1)=.FALSE.
     !$omp parallel if(nthreads.eq.2) num_threads(nthreads) &
     !$omp private(methread,buff,ld_dai,start_dai,end_dai)&
-    !$omp shared(locks,nthreads) proc_bind(close)
+    !$omp shared(locks,nthreads)
     !$ methread = omp_get_thread_num()
     !$ IF(methread.EQ.1)THEN
     !$    CALL omp_set_max_active_levels(2)

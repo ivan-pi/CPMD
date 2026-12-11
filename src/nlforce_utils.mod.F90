@@ -223,7 +223,7 @@ CONTAINS
        END IF
        methread=0
        !$omp parallel if(nthreads.EQ.2) num_threads(nthreads) &
-       !$omp private(methread,grp) proc_bind(close)
+       !$omp private(methread,grp)
        !$ methread = omp_get_thread_num()
        IF(methread.EQ.0.AND.parai%cp_nogrp.GT.1)THEN
           !get data from other cp_grp other threads build local beta and perform dgemms
